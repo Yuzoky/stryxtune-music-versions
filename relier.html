@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Relier ton téléphone · Stryxtune Music</title>
+<!-- Stryxtune Music — page ouverte par le QR code « Relier ton téléphone » (Réglages → Téléphone et PC, sur le PC).
+     Elle ouvre l'appli Android avec le code secret. Ce code est après le « # » : il n'est jamais envoyé à ce site, et la page
+     l'enlève tout de suite de l'adresse. Rien d'extérieur n'est chargé ici. -->
+<style>
+  :root { --fond: #050507; --carte: #121218; --bord: #24242e; --texte: #f2f2f5; --doux: #9a9aa8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(120% 70% at 50% 0%, #1b1b26 0%, var(--fond) 60%); color: var(--texte);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; padding: 48px 16px; }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { margin: 0; font-size: 26px; text-align: center; letter-spacing: -.02em; }
+  p { margin: 0; color: var(--doux); }
+  .centre { text-align: center; }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .carte h2 { margin: 0; font-size: 17px; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; font-weight: 750; font-size: 17px; text-decoration: none; color: #000; background: #fff; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Relier ton téléphone</h1>
+  <p class="centre" id="intro">La même bibliothèque sur ton PC et ton téléphone, partout.</p>
+  <section class="carte" id="ouvrir" hidden>
+    <a class="btn" id="lien" href="#">Ouvrir dans Stryxtune Music</a>
+    <p>L’appli s’ouvre et te demande de confirmer.</p>
+  </section>
+  <section class="carte" id="pasOuverte" hidden>
+    <h2>L’appli ne s’ouvre pas ?</h2>
+    <p>Il faut l’appli Stryxtune Music en version 2.0 ou plus sur ce téléphone.</p>
+    <p>Déjà installée : ouvre-la, puis Réglages → Bibliothèque → Mises à jour → Rechercher.</p>
+    <p>Pas encore : sur le PC, Réglages → Appli et mises à jour → «&nbsp;Faire installer l’appli&nbsp;».</p>
+    <p>Ensuite, rescanne le code du PC.</p>
+  </section>
+  <section class="carte" id="ailleurs" hidden>
+    <h2>À ouvrir sur ton téléphone Android</h2>
+    <p>L’appli Stryxtune Music existe seulement sur Android. Scanne le code du PC avec l’appareil photo de ton téléphone Android.</p>
+    <p>iPhone ou iPad : tu peux l’ouvrir dans le navigateur. Sur le PC, Réglages → Téléphone et PC : active «&nbsp;Télécommande et mode soirée&nbsp;», puis scanne le code de la ligne «&nbsp;iPhone ou tablette&nbsp;».</p>
+  </section>
+  <section class="carte" id="sansCode" hidden>
+    <h2>Rescanne le code</h2>
+    <p>Sur le PC : Réglages → Téléphone et PC → «&nbsp;Afficher le code&nbsp;».</p>
+  </section>
+</main>
+<script>
+  'use strict';
+  const voir = id => { document.getElementById(id).hidden = false; };
+  const retour = location.hash === '#pas-ouverte', code = location.hash.slice(1);
+  history.replaceState(null, '', location.pathname);   // le code ne reste pas dans l'adresse (mais le navigateur a déjà noté cette visite dans son historique)
+  if (!/android/i.test(navigator.userAgent)) voir('ailleurs');
+  else if (/^[\w-]{43}$/.test(code)) {
+    document.getElementById('lien').href = 'intent://relier?c=' + code + '#Intent;scheme=stryxtune;package=com.stryxtune.music;S.browser_fallback_url=' +
+      encodeURIComponent(location.origin + location.pathname + '#pas-ouverte') + ';end';
+    voir('ouvrir'); voir('pasOuverte');
+  } else voir(retour ? 'pasOuverte' : 'sansCode');
+</script>
+</body>
+</html>
